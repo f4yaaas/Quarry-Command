@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <title>Real Location Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #000;
+            color: white;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #00c853;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>📍 Real Location Finder</h2>
+    <p id="output">Click button to get location</p>
+
+    <button onclick="getLocation()">Get Location</button>
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPosition);
+            } else {
+                document.getElementById("output").innerText =
+                "Geolocation not supported";
+            }
+        }
+
+        function showPosition(position) {
+            document.getElementById("output").innerText =
+            "Latitude: " + position.coords.latitude +
+            " | Longitude: " + position.coords.longitude;
+        }
+    </script>
+
+</body>
+</html>
